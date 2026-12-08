@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberPath — Beginner to Advanced Roadmap, Quiz & Reminders</title>
+  <meta name="theme-color" content="#090b0f" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🛡️</div>
+        <div>
+          <h1>CyberPath</h1>
+          <p class="subtitle">Beginner → Advanced Cybersecurity Roadmap</p>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Main sections">
+        <button class="tab-btn active" data-tab="roadmap" role="tab" aria-selected="true">
+          Roadmap
+        </button>
+        <button class="tab-btn" data-tab="quiz" role="tab" aria-selected="false">
+          Quiz Lab
+        </button>
+        <button class="tab-btn" data-tab="reminders" role="tab" aria-selected="false">
+          Reminders <span id="due-badge" class="badge hidden">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="notif-perm-btn" class="btn btn-ghost btn-sm" title="Enable browser notifications">
+          🔔 Enable Alerts
+        </button>
+      </div>
+    </header>
+
+    <!-- Due Reminder Alert Banner -->
+    <div id="due-banner" class="due-banner hidden" role="alert">
+      <div class="due-banner-content">
+        <span class="due-pulse">⏰</span>
+        <div>
+          <strong id="due-banner-title">Study Reminder</strong>
+          <p id="due-banner-msg"></p>
+        </div>
+      </div>
+      <div class="due-banner-actions">
+        <button id="due-snooze-btn" class="btn btn-ghost btn-sm">Snooze 15m</button>
+        <button id="due-done-btn" class="btn btn-primary btn-sm">Mark Done</button>
+      </div>
+    </div>
+
+    <!-- Weekly Completion Header Card -->
+    <section class="progress-card" aria-label="Overall progress">
+      <div class="progress-header">
+        <div>
+          <span class="progress-label">Weekly completion</span>
+          <span id="current-tier-pill" class="tier-pill tier-beginner">Beginner</span>
+        </div>
+        <span id="completion-percent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="completion-bar" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="progress-stats">
+        <span id="weeks-done-stat">0 / 9 modules completed</span>
+        <span id="quiz-avg-stat">Quiz avg: —</span>
+        <span id="reminders-active-stat">0 active reminders</span>
+      </div>
+    </section>
+
+    <!-- TAB 1: ROADMAP -->
+    <main id="tab-roadmap" class="tab-panel active">
+      <div class="panel-toolbar">
+        <div class="filter-group" role="group" aria-label="Filter by level">
+          <button class="chip active" data-level="all">All Levels</button>
+          <button class="chip" data-level="Beginner">Beginner</button>
+          <button class="chip" data-level="Intermediate">Intermediate</button>
+          <button class="chip" data-level="Advanced">Advanced</button>
+          <button class="chip" data-level="Career">Job Prep</button>
+        </div>
+        <div class="toolbar-right">
+          <button id="expand-all-btn" class="btn btn-ghost btn-sm">Expand All</button>
+          <button id="reset-progress-btn" class="btn btn-ghost btn-sm text-danger">Reset Progress</button>
+        </div>
+      </div>
+
+      <div id="roadmap-list" class="roadmap-list"></div>
+    </main>
+
+    <!-- TAB 2: QUIZ LAB -->
+    <main id="tab-quiz" class="tab-panel">
+      <div id="quiz-setup" class="card quiz-setup">
+        <div class="card-header">
+          <h2>Knowledge Check &amp; Skill Quiz</h2>
+          <p class="muted">Test yourself from Week 1 fundamentals up to Advanced SOC &amp; Job Prep.</p>
+        </div>
+
+        <div class="quiz-controls">
+          <div class="form-group">
+            <label for="quiz-week-select">Select Module</label>
+            <select id="quiz-week-select">
+              <option value="all">All Modules (Mixed Assessment)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="quiz-diff-select">Difficulty</label>
+            <select id="quiz-diff-select">
+              <option value="all">All Levels (Beginner → Advanced)</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="quiz-count-select">Questions</label>
+            <select id="quiz-count-select">
+              <option value="5">5 Questions</option>
+              <option value="10" selected>10 Questions</option>
+              <option value="15">15 Questions</option>
+              <option value="all">All Matching</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quiz-start-row">
+          <button id="start-quiz-btn" class="btn btn-primary">Start Quiz</button>
+          <span id="matching-q-count" class="muted"></span>
+        </div>
+
+        <div class="quiz-stats-grid" id="quiz-history-grid"></div>
+      </div>
+
+      <!-- Active Quiz Runner -->
+      <div id="quiz-runner" class="card hidden">
+        <div class="quiz-runner-top">
+          <span id="quiz-progress-text" class="muted">Question 1 of 10</span>
+          <span id="quiz-q-meta" class="tier-pill">Beginner</span>
+          <span id="quiz-score-live" class="score-pill">Score: 0</span>
+        </div>
+        <div class="progress-track slim">
+          <div id="quiz-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <h3 id="quiz-question-text" class="quiz-question"></h3>
+        <div id="quiz-options" class="quiz-options"></div>
+
+        <div id="quiz-feedback" class="quiz-feedback hidden">
+          <p id="quiz-feedback-title"></p>
+          <p id="quiz-feedback-exp" class="muted"></p>
+        </div>
+
+        <div class="quiz-runner-actions">
+          <button id="quit-quiz-btn" class="btn btn-ghost">Exit Quiz</button>
+          <button id="next-question-btn" class="btn btn-primary hidden">Next Question →</button>
+        </div>
+      </div>
+
+      <!-- Quiz Results -->
+      <div id="quiz-results" class="card hidden">
+        <div class="results-hero">
+          <div id="results-emoji" class="results-emoji">🎯</div>
+          <h2 id="results-title">Quiz Complete!</h2>
+          <p id="results-subtitle" class="muted"></p>
+          <div class="results-score-big" id="results-score-big">0%</div>
+        </div>
+        <div id="results-breakdown" class="results-breakdown"></div>
+        <div class="quiz-runner-actions">
+          <button id="review-quiz-btn" class="btn btn-ghost">Back to Quiz Lab</button>
+          <button id="retry-quiz-btn" class="btn btn-primary">Retry Same Quiz</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 3: REMINDERS -->
+    <main id="tab-reminders" class="tab-panel">
+      <div class="reminders-layout">
+        <section class="card">
+          <div class="card-header">
+            <h2>Schedule a Study Reminder</h2>
+            <p class="muted">Stay consistent with browser alerts and downloadable calendar (.ics) events.</p>
+          </div>
+
+          <form id="reminder-form" class="reminder-form">
+            <div class="form-group">
+              <label for="rem-title">Reminder Title</label>
+              <input id="rem-title" type="text" placeholder="e.g., Practice Subnetting &amp; OSI Model" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="rem-week">Linked Module</label>
+                <select id="rem-week"></select>
+              </div>
+              <div class="form-group">
+                <label for="rem-repeat">Repeat</label>
+                <select id="rem-repeat">
+                  <option value="once">Once</option>
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="rem-datetime">Date &amp; Time</label>
+                <input id="rem-datetime" type="datetime-local" required />
+              </div>
+              <div class="form-group">
+                <label for="rem-note">Study Goal / Note (optional)</label>
+                <input id="rem-note" type="text" placeholder="Complete 3 sub-topics + 5 quiz questions" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">+ Add Reminder</button>
+              <button type="button" id="test-notif-btn" class="btn btn-ghost">Test Alert</button>
+            </div>
+          </form>
+
+          <div class="presets-box">
+            <span class="muted">Quick presets:</span>
+            <button class="chip preset-btn" data-preset="sevenToTen">Daily 7:00 PM – 10:00 PM</button>
+            <button class="chip preset-btn" data-preset="tonight">Tonight 8:00 PM (30m Study)</button>
+            <button class="chip preset-btn" data-preset="weekend">Weekend Quiz Review</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header row-between">
+            <div>
+              <h2>Your Reminders</h2>
+              <p class="muted">Active alerts fire automatically while this tab is open.</p>
+            </div>
+            <button id="clear-done-rem-btn" class="btn btn-ghost btn-sm">Clear Completed</button>
+          </div>
+          <div id="reminders-list" class="reminders-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
