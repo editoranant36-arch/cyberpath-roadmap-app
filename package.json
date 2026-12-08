@@ -1,0 +1,12 @@
+{
+  "name": "cyberpath-roadmap-app",
+  "version": "1.0.0",
+  "description": "CyberPath: Beginner to Advanced Cybersecurity Roadmap, Quiz Lab & Study Reminders",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
