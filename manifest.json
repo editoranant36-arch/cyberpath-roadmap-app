@@ -1,0 +1,16 @@
+{
+  "name": "CyberPath — Cybersecurity Roadmap & Quiz",
+  "short_name": "CyberPath",
+  "description": "Beginner to Advanced Cybersecurity Roadmap, Quiz Lab, and Study Reminders",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b0f",
+  "theme_color": "#090b0f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
